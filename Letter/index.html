@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Kauthar 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px 20px;
+      max-width: 90%;
+      animation: fadeIn 1.8s ease-out;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      margin-bottom: 1.5rem;
+      color: #1e40af;
+      text-shadow: 0 4px 10px rgba(30, 64, 175, 0.2);
+    }
+
+    p.intro {
+      font-size: 1.4rem;
+      margin-bottom: 3rem;
+      line-height: 1.6;
+      color: #1e3a8a;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .btn {
+      font-size: 1.3rem;
+      font-weight: 600;
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(30, 58, 138, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-yes {
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      color: white;
+    }
+
+    .btn-no {
+      background: white;
+      color: #1e40af;
+      border: 3px solid #93c5fd;
+    }
+
+    .btn:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(30, 58, 138, 0.35);
+    }
+
+    .btn-yes:hover {
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+    }
+
+    .btn-no:hover {
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -100%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+      transform: skewX(-25deg);
+      transition: left 0.7s ease;
+    }
+
+    .btn:hover::before {
+      left: 120%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #message {
+      display: none;
+    }
+
+    .letter-frame {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 15px 40px rgba(30, 58, 138, 0.3);
+      margin: 0 auto;
+      max-width: 1000px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .letter-frame:hover {
+      transform: scale(1.03);
+    }
+
+    .letter-img {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 75vh;
+      display: block;
+      margin: 0 auto;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    /* ── Modal ── */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      position: relative;
+      max-width: 95%;
+      max-height: 95vh;
+      transform: scale(0.7);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+
+    .modal.show .modal-content {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .close {
+      position: absolute;
+      top: -50px;
+      right: 20px;
+      color: white;
+      font-size: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      transition: transform 0.3s;
+    }
+
+    .close:hover {
+      transform: scale(1.2);
+      color: #60a5fa;
+    }
+
+    @media (max-width: 600px) {
+      .close {
+        top: 20px;
+        right: 20px;
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="intro">
+    <h1>Hi Kauthar </h1>
+    <p class="intro">Yamah wrote you something ...<br>Wanna read it? </p>
+
+    <div class="buttons">
+      <button class="btn btn-yes" onclick="showMessage()">Yes please 🤭</button>
+      <button class="btn btn-no" onclick="chewGrass()">Nahh I'd rather chew grass 😌</button>
+    </div>
+  </div>
+
+  <div class="container" id="message">
+    <h1 style="font-size: 2.3rem; margin-bottom: 1.5rem;">I'm not as good as you but...</h1>
+
+    <div class="letter-frame" onclick="openModal()">
+      <img 
+        src="Letter.jpg" 
+        alt="Letter from Yamah" 
+        class="letter-img"
+      >
+    </div>
+
+    <p style="margin-top: 2.5rem; font-size: 1.3rem; color: #1e40af;">
+      ...really hope this makes you smile ✨
+    </p>
+  </div>
+
+  <!-- Modal -->
+  <div id="imageModal" class="modal" onclick="closeModal(event)">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div class="modal-content">
+      <img id="modalImage" src="Letter.jpg" alt="Letter from Yamah (full view)">
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('message').style.display = 'block';
+    }
+
+    function chewGrass() {
+      alert("You don't like me anymore sehhh... enjoy your grass I guess \nBut you can still come back and say yes anytime tho");
+    }
+
+    function openModal() {
+      const modal = document.getElementById('imageModal');
+      modal.classList.add('show');
+    }
+
+    function closeModal(event) {
+      const modal = document.getElementById('imageModal');
+      // Close if clicked outside image or on close button
+      if (!event || event.target === modal || event.target.classList.contains('close')) {
+        modal.classList.remove('show');
+      }
+    }
+  </script>
+
+</body>
+</html>
